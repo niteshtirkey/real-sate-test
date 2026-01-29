@@ -1,0 +1,108 @@
+<!-- start Simple Custom CSS and JS -->
+<style type="text/css">
+.card-wrap {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Background image */
+.card-bg .bg-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  filter: brightness(0.7) saturate(0.6);
+  transition: transform 0.8s ease, filter 0.6s ease;
+}
+
+.card-wrap:hover .title-card{
+	display:none;
+}
+
+.card-wrap:hover .card-bg .bg-img img {
+  transform: scale(1.25) rotate(-3deg);
+  filter: brightness(1) saturate(1.2);
+}
+
+/* Glass layer */
+.card-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(0, 0, 0, 0.75)
+  );
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card-wrap:hover .card-glass {
+  opacity: 1;
+}
+
+/* Content */
+.card-content {
+  transform: translateY(30px);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.card-wrap:hover .card-content {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+/* Heading */
+.card-content h2 {
+  transform: translateX(10px);
+  opacity: 0;
+  transition: all 0.4s ease 0.1s;
+}
+
+.card-wrap:hover h2 {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Paragraph */
+.card-content p {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease 0.2s;
+}
+
+.card-wrap:hover p {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Button */
+.card-content a {
+  margin-top: 12px;
+  display: inline-block;
+  transform: scale(0.8);
+  opacity: 0;
+  transition: all 0.3s ease 0.3s;
+}
+
+.card-wrap:hover a {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .card-wrap {
+    transform: none !important;
+  }
+}
+</style>
+<!-- end Simple Custom CSS and JS -->
